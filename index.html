@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urbano — Sofa Display</title>
+<meta name="description" content="Urbano sofa display — browse our sofa designs.">
+<style>
+  :root{--bg:#14110f;--card:#211c18;--text:#f5efe8;--muted:#c9bba9;--accent:#c99a5c}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--text)}
+  header{position:sticky;top:0;z-index:10;background:rgba(20,17,15,.92);backdrop-filter:blur(8px);padding:16px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #33291f}
+  .logo{font-size:28px;letter-spacing:4px;color:var(--accent)}
+  nav a{color:var(--text);text-decoration:none;margin-left:20px;font-size:15px}
+  .hero{text-align:center;padding:70px 20px 40px}
+  .hero h1{font-size:clamp(36px,7vw,64px);font-weight:normal;letter-spacing:2px}
+  .hero p{color:var(--muted);margin-top:14px;font-size:18px}
+  .hero img{width:min(960px,94vw);max-height:520px;object-fit:cover;border-radius:18px;margin-top:34px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .section{max-width:1200px;margin:0 auto;padding:40px 20px 70px}
+  .section h2{text-align:center;font-weight:normal;font-size:34px;margin-bottom:8px}
+  .section .sub{text-align:center;color:var(--muted);margin-bottom:32px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+  .item{background:var(--card);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .2s}
+  .item:hover{transform:translateY(-4px)}
+  .item img{width:100%;height:210px;object-fit:cover;display:block}
+  .item span{display:block;padding:12px 14px;color:var(--muted);font-size:15px}
+  footer{text-align:center;padding:34px 20px;color:var(--muted);border-top:1px solid #33291f}
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:94vw;max-height:88vh;border-radius:12px}
+  .close{position:absolute;top:18px;right:24px;background:none;border:none;color:#fff;font-size:36px;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">URBANO</div>
+  <nav><a href="#designs">Designs</a><a href="#about">About</a></nav>
+</header>
+
+<section class="hero">
+  <h1>Sofas That Make<br>The Room</h1>
+  <p>Browse the Urbano sofa collection and find a design you love.</p>
+  <img src="img-0001.jpg" alt="Urbano sofa">
+</section>
+
+<section class="section" id="designs">
+  <h2>Our Designs</h2>
+  <p class="sub">Tap any picture to see it bigger.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="section" id="about">
+  <h2>About Urbano</h2>
+  <p class="sub">Urbano is a sofa display collection. For price, size, colour or order details, please contact us with the design number shown under the picture you like.</p>
+</section>
+
+<footer>© Urbano — Sofa Display</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="close" id="close" aria-label="Close">&times;</button>
+  <img id="lightbox-img" alt="Sofa design">
+</div>
+
+<script>
+  const grid = document.getElementById('grid');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+
+  for (let i = 1; i <= 100; i++) {
+    const num = String(i).padStart(4, '0');
+    const item = document.createElement('div');
+    item.className = 'item';
+    const img = document.createElement('img');
+    img.src = 'img-' + num + '.jpg';
+    img.alt = 'Urbano sofa design ' + i;
+    img.loading = 'lazy';
+    img.onerror = () => item.remove();
+    const label = document.createElement('span');
+    label.textContent = 'Design ' + i;
+    item.append(img, label);
+    item.onclick = () => { lightboxImg.src = img.src; lightbox.classList.add('open'); };
+    grid.appendChild(item);
+  }
+
+  document.getElementById('close').onclick = () => lightbox.classList.remove('open');
+  lightbox.onclick = (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); };
+</script>
+</body>
+</html>
