@@ -3,87 +3,190 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Urbano — Sofa Display</title>
-<meta name="description" content="Urbano sofa display — browse our sofa designs.">
+<title>Urbano</title>
+<meta name="description" content="Urbano — second-hand sofas resold, brand-new beds and wardrobes. Cash on delivery, inspect before you pay.">
 <style>
-  :root{--bg:#14110f;--card:#211c18;--text:#f5efe8;--muted:#c9bba9;--accent:#c99a5c}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--text)}
-  header{position:sticky;top:0;z-index:10;background:rgba(20,17,15,.92);backdrop-filter:blur(8px);padding:16px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #33291f}
-  .logo{font-size:28px;letter-spacing:4px;color:var(--accent)}
-  nav a{color:var(--text);text-decoration:none;margin-left:20px;font-size:15px}
-  .hero{text-align:center;padding:70px 20px 40px}
-  .hero h1{font-size:clamp(36px,7vw,64px);font-weight:normal;letter-spacing:2px}
-  .hero p{color:var(--muted);margin-top:14px;font-size:18px}
-  .hero img{width:min(960px,94vw);max-height:520px;object-fit:cover;border-radius:18px;margin-top:34px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
-  .section{max-width:1200px;margin:0 auto;padding:40px 20px 70px}
-  .section h2{text-align:center;font-weight:normal;font-size:34px;margin-bottom:8px}
-  .section .sub{text-align:center;color:var(--muted);margin-bottom:32px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
-  .item{background:var(--card);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .2s}
-  .item:hover{transform:translateY(-4px)}
-  .item img{width:100%;height:210px;object-fit:cover;display:block}
-  .item span{display:block;padding:12px 14px;color:var(--muted);font-size:15px}
-  footer{text-align:center;padding:34px 20px;color:var(--muted);border-top:1px solid #33291f}
-  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
-  .lightbox.open{display:flex}
-  .lightbox img{max-width:94vw;max-height:88vh;border-radius:12px}
-  .close{position:absolute;top:18px;right:24px;background:none;border:none;color:#fff;font-size:36px;cursor:pointer}
+:root{--cream:#f7f1e7;--dark:#17201c;--copper:#b07a45;--text:#211d18;--muted:#6f6455;--green:#25a35a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--text)}
+h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif;font-weight:normal}
+.ticker{background:var(--dark);color:#f3e9d7;text-align:center;padding:9px 16px;font-size:14px;letter-spacing:.4px}
+header{position:sticky;top:0;z-index:20;background:rgba(247,241,231,.95);display:flex;justify-content:space-between;align-items:center;padding:14px 28px;border-bottom:1px solid #e4d8c4}
+.logo{display:flex;gap:12px;align-items:center}
+.badge{background:var(--dark);color:#d9a566;font-family:Georgia,serif;font-size:30px;width:52px;height:52px;border-radius:12px;display:grid;place-items:center}
+.logo b{font-family:Georgia,serif;font-size:30px;letter-spacing:4px;font-weight:normal;display:block;line-height:1}
+.logo small{color:var(--copper);letter-spacing:3px;font-size:10px}
+nav a{color:var(--text);text-decoration:none;margin-left:20px;font-size:15px}
+.btn{display:inline-block;background:var(--dark);color:#fff;text-decoration:none;padding:13px 24px;border-radius:999px;border:1px solid var(--dark);cursor:pointer;font-size:15px}
+.btn.light{background:#fff;color:var(--text);border-color:#d8c9ae}
+.btn.green{background:var(--green);border-color:var(--green)}
+.wrap{max-width:1180px;margin:0 auto;padding:64px 24px}
+.eyebrow{color:var(--copper);letter-spacing:3px;font-size:12px;text-transform:uppercase;margin-bottom:14px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.05}
+.hero h1 em{color:var(--copper)}
+.hero p{color:var(--muted);font-size:18px;line-height:1.6;margin:22px 0}
+.stats{display:flex;gap:0;margin-top:34px;border-top:1px solid #ddd0b8}
+.stats div{flex:1;padding:18px 10px;border-right:1px solid #ddd0b8}
+.stats b{font-family:Georgia,serif;font-size:30px;font-weight:normal;display:block}
+.stats span{color:var(--copper);letter-spacing:2px;font-size:11px}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.collage img{width:100%;height:220px;object-fit:cover;border-radius:18px}
+.collage img:first-child{grid-column:1/-1;height:320px}
+.dark{background:var(--dark);color:#f7f1e7}
+.dark p{color:#d8cfbd;line-height:1.65}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:34px}
+.card{background:#fff;border:1px solid #e7dbc5;border-radius:18px;padding:24px;box-shadow:0 10px 30px rgba(60,45,20,.06)}
+.dark .card{background:#202b26;border-color:#33413a;color:#f7f1e7}
+.card h3{font-size:24px;margin:10px 0}
+.card p{color:var(--muted);line-height:1.6}
+.dark .card p{color:#cfc4ae}
+h2{font-size:clamp(32px,5vw,48px);margin-bottom:16px}
+.lead{color:var(--muted);line-height:1.65;max-width:760px}
+.dark .lead{color:#d8cfbd}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.split img{width:100%;height:380px;object-fit:cover;border-radius:18px}
+.ticks{list-style:none;margin:20px 0;line-height:2}
+.ticks li:before{content:"✓ ";color:var(--copper);font-weight:bold}
+.cat img{width:100%;height:170px;object-fit:cover;border-radius:12px}
+.search{width:100%;max-width:460px;padding:14px 18px;border-radius:999px;border:1px solid #d8c9ae;font-size:16px;margin:24px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.item{background:#fff;border:1px solid #e7dbc5;border-radius:18px;overflow:hidden}
+.item img{width:100%;height:230px;object-fit:cover;display:block;cursor:pointer}
+.item .body{padding:16px}
+.item .catline{color:var(--copper);letter-spacing:2px;font-size:11px;text-transform:uppercase}
+.item h3{font-size:22px;margin:8px 0}
+.item p{color:var(--muted);line-height:1.55;font-size:14px;margin-bottom:14px}
+.center{text-align:center;margin-top:34px}
+.faq details{background:#fff;border:1px solid #e7dbc5;border-radius:14px;padding:18px 20px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-size:17px}
+.faq p{color:var(--muted);line-height:1.6;margin-top:12px}
+footer{background:var(--dark);color:#e9dfca;padding:56px 24px}
+footer .wrap{padding:0}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:30;background:var(--green);color:#fff;text-decoration:none;padding:14px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.lightbox.open{display:flex}.lightbox img{max-width:94vw;max-height:88vh;border-radius:12px}
+.close{position:absolute;top:16px;right:24px;background:none;border:none;color:#fff;font-size:38px;cursor:pointer}
+@media(max-width:820px){.hero,.split{grid-template-columns:1fr}nav{display:none}}
 </style>
 </head>
 <body>
+<div class="ticker">Cash on Delivery — inspect before you pay &nbsp;·&nbsp; No advance payment, ever &nbsp;·&nbsp; WhatsApp us: +44 7506 878631</div>
 <header>
-  <div class="logo">URBANO</div>
-  <nav><a href="#designs">Designs</a><a href="#about">About</a></nav>
+  <div class="logo"><div class="badge">U</div><div><b>URBANO</b><small>SOFAS · BEDS · WARDROBES</small></div></div>
+  <nav><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#january">January stock</a><a href="#how">How it works</a><a href="#questions">Questions</a><a class="btn" href="https://wa.me/447506878631">Enquire now</a></nav>
 </header>
 
-<section class="hero">
-  <h1>Sofas That Make<br>The Room</h1>
-  <p>Browse the Urbano sofa collection and find a design you love.</p>
-  <img src="img-0001.jpg" alt="Urbano sofa">
+<section class="wrap hero">
+  <div>
+    <div class="eyebrow">Urbano · United Kingdom</div>
+    <h1>Furniture you can <em>check first</em>, then pay for.</h1>
+    <p>Second-hand corner sofas, velvet and leather sofas, sofa beds and armchairs — bought from people and resold by Urbano. Brand-new beds and wardrobes. Cash on delivery, with no advance payment: inspect your furniture at your doorstep before you pay.</p>
+    <a class="btn" href="#shop">Browse the collection →</a>
+    <a class="btn light" href="https://wa.me/447506878631">WhatsApp +44 7506 878631</a>
+    <div class="stats"><div><b>100</b><span>PICTURES SHOWN</span></div><div><b>435</b><span>TOTAL PICTURES</span></div><div><b>Zero</b><span>ADVANCE PAYMENT</span></div></div>
+  </div>
+  <div class="collage"><img src="img-0001.jpg" alt="Urbano sofa"><img src="img-0002.jpg" alt="Urbano furniture"><img src="img-0003.jpg" alt="Urbano furniture"></div>
 </section>
 
-<section class="section" id="designs">
-  <h2>Our Designs</h2>
-  <p class="sub">Tap any picture to see it bigger.</p>
+<section class="dark"><div class="wrap">
+  <div class="eyebrow">Honest &amp; clear</div><h2>We are resellers.</h2>
+  <p class="lead">Urbano buys second-hand sofas from people and resells them. Our sofas, corner sofas and armchairs are pre-owned — they are never sold as new. Beds and wardrobes are different: those we supply brand new.</p>
+  <div class="cards">
+    <div class="card"><div class="eyebrow">Sofas · Corner sofas · Armchairs</div><h3>Second-hand, resold</h3><p>Bought from people, checked over, and resold by Urbano. We confirm the condition with you before delivery.</p></div>
+    <div class="card"><div class="eyebrow">Beds · Wardrobes</div><h3>Brand new</h3><p>Supplied new — storage and ottoman beds with an optional mattress, and wardrobes including slatted sliding doors.</p></div>
+    <div class="card"><h3>Not affiliated with any other brand</h3><p>Urbano is an independent reseller, not affiliated with, endorsed by, or connected to any other furniture brand.</p></div>
+  </div>
+</div></section>
+
+<section class="wrap split" id="january">
+  <img src="img-0004.jpg" alt="January stock sofa">
+  <div><div class="eyebrow">January stock</div><h2>Black velvet 3+2+1 sofa beds</h2>
+  <p class="lead">Diamond-stitched black velvet sofa bed set with gold trim — 3 seater, 2 seater and armchair, each opening into a bed.</p>
+  <ul class="ticks"><li>3+2+1 set — sofa beds</li><li>Second-hand set, resold by Urbano</li><li>Cash on delivery, no advance</li><li>Inspect at your doorstep before you pay</li></ul>
+  <a class="btn" href="https://wa.me/447506878631?text=I%20am%20interested%20in%20the%20January%20stock">Reserve yours</a></div>
+</section>
+
+<section class="wrap" id="categories">
+  <div class="eyebrow">Shop by room</div><h2>Find your next piece</h2>
+  <p class="lead">Sofas and armchairs are second-hand and resold; beds and wardrobes are brand new.</p>
+  <div class="cards">
+    <div class="card cat"><img src="img-0005.jpg" alt="Sofas"><h3>Sofas →</h3></div>
+    <div class="card cat"><img src="img-0006.jpg" alt="Corner sofas"><h3>Corner Sofas →</h3></div>
+    <div class="card cat"><img src="img-0007.jpg" alt="Armchairs"><h3>Armchairs →</h3></div>
+    <div class="card cat"><img src="img-0008.jpg" alt="Beds"><h3>Beds →</h3></div>
+    <div class="card cat"><img src="img-0009.jpg" alt="Wardrobes"><h3>Wardrobes →</h3></div>
+  </div>
+</section>
+
+<section class="wrap" id="shop">
+  <div class="eyebrow">The collection</div><h2>Browse the full collection</h2>
+  <p class="lead">Browse second-hand sofas, corner sofas and armchairs, resold by Urbano, plus brand-new beds and wardrobes. No prices are listed — send an enquiry and we will confirm size, colour, condition and availability.</p>
+  <input class="search" id="search" type="search" placeholder="Search by design number">
+  <p id="counter" class="lead"></p><br>
   <div class="grid" id="grid"></div>
+  <div class="center"><button class="btn light" id="more">Show more items</button></div>
 </section>
 
-<section class="section" id="about">
-  <h2>About Urbano</h2>
-  <p class="sub">Urbano is a sofa display collection. For price, size, colour or order details, please contact us with the design number shown under the picture you like.</p>
+<section class="wrap" id="how">
+  <div class="eyebrow">Simple &amp; safe</div><h2>How buying works</h2>
+  <div class="cards">
+    <div class="card"><h3>1 · Send an enquiry</h3><p>Pick your item and tell us your town. We confirm the colour, size, condition and delivery.</p></div>
+    <div class="card"><h3>2 · We deliver to your door</h3><p>Your furniture is brought to your home on the arranged day. No advance payment is taken.</p></div>
+    <div class="card"><h3>3 · Check, then pay cash</h3><p>Inspect the item properly at your doorstep. When you are happy, pay in cash on delivery.</p></div>
+  </div>
 </section>
 
-<footer>© Urbano — Sofa Display</footer>
+<section class="wrap faq" id="questions">
+  <div class="eyebrow">Good to know</div><h2>Questions, answered</h2>
+  <details><summary>Are your sofas new or second-hand?</summary><p>Our sofas, corner sofas and armchairs are second-hand — bought from people and resold by Urbano. They are never sold as new.</p></details>
+  <details><summary>Are beds and wardrobes new?</summary><p>Yes, beds and wardrobes are supplied brand new.</p></details>
+  <details><summary>Do I pay anything in advance?</summary><p>No. There is no advance payment, ever. You inspect at your doorstep, then pay cash on delivery.</p></details>
+  <details><summary>How do I order an item?</summary><p>Send us a WhatsApp enquiry with the design number and your town, and we will confirm availability and delivery.</p></details>
+  <details><summary>How is delivery arranged?</summary><p>Tell us your town and we will confirm delivery for your area before you commit.</p></details>
+</section>
 
-<div class="lightbox" id="lightbox">
-  <button class="close" id="close" aria-label="Close">&times;</button>
-  <img id="lightbox-img" alt="Sofa design">
-</div>
+<footer><div class="wrap">
+  <h2>Urbano</h2>
+  <p>Urbano is an independent reseller. Our sofas, corner sofas and armchairs are second-hand — bought from people and resold. Our beds and wardrobes are brand new.</p><br>
+  <p>Cash on delivery across the UK. Inspect at your doorstep before you pay. No advance payment, ever.</p><br>
+  <a class="btn green" href="https://wa.me/447506878631">WhatsApp +44 7506 878631</a>
+  <p style="margin-top:34px;font-size:13px">© Urbano — independent reseller · Second-hand sofas, resold · Brand-new beds &amp; wardrobes</p>
+</div></footer>
+
+<a class="wa-float" href="https://wa.me/447506878631">WhatsApp us</a>
+<div class="lightbox" id="lightbox"><button class="close" id="close">&times;</button><img id="lightbox-img" alt="Urbano design"></div>
 
 <script>
-  const grid = document.getElementById('grid');
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
-
-  for (let i = 1; i <= 100; i++) {
-    const num = String(i).padStart(4, '0');
-    const item = document.createElement('div');
-    item.className = 'item';
-    const img = document.createElement('img');
-    img.src = 'img-' + num + '.jpg';
-    img.alt = 'Urbano sofa design ' + i;
-    img.loading = 'lazy';
-    img.onerror = () => item.remove();
-    const label = document.createElement('span');
-    label.textContent = 'Design ' + i;
-    item.append(img, label);
-    item.onclick = () => { lightboxImg.src = img.src; lightbox.classList.add('open'); };
+const TOTAL_PICTURES = 100; // 1 to 100 added; remaining pictures will be added to reach 435
+let shown = 24;
+const grid = document.getElementById('grid');
+const counter = document.getElementById('counter');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+function render(){
+  const q = document.getElementById('search').value.trim();
+  grid.innerHTML = '';
+  let count = 0;
+  for(let i=1;i<=TOTAL_PICTURES;i++){
+    if(q && !String(i).includes(q)) continue;
+    if(!q && count >= shown) break;
+    count++;
+    const num = String(i).padStart(4,'0');
+    const item = document.createElement('div'); item.className='item';
+    item.innerHTML = '<img loading="lazy" src="img-'+num+'.jpg" alt="Urbano design '+i+'"><div class="body"><div class="catline">Urbano collection</div><h3>Design '+i+'</h3><p>Cash on delivery. Inspect at your doorstep before you pay. No advance payment.</p><a class="btn" href="https://wa.me/447506878631?text='+encodeURIComponent('I am interested in Design '+i)+'">Enquire</a></div>';
+    item.querySelector('img').onclick = () => { lightboxImg.src='img-'+num+'.jpg'; lightbox.classList.add('open'); };
+    item.querySelector('img').onerror = () => item.remove();
     grid.appendChild(item);
   }
-
-  document.getElementById('close').onclick = () => lightbox.classList.remove('open');
-  lightbox.onclick = (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); };
+  counter.textContent = 'Showing ' + count + ' of ' + TOTAL_PICTURES + ' pictures';
+  document.getElementById('more').style.display = (!q && shown < TOTAL_PICTURES) ? '' : 'none';
+}
+document.getElementById('more').onclick = () => { shown += 24; render(); };
+document.getElementById('search').oninput = render;
+document.getElementById('close').onclick = () => lightbox.classList.remove('open');
+lightbox.onclick = e => { if(e.target===lightbox) lightbox.classList.remove('open'); };
+render();
 </script>
 </body>
 </html>
