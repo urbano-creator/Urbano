@@ -137,6 +137,18 @@ footer .wrap{padding:0}
   </div>
 </section>
 
+<section class="wrap" id="enquire">
+  <div class="eyebrow">Client enquiry</div><h2>Ask about an item</h2>
+  <p class="lead">Fill this in and we will prepare your enquiry message, ready to send on WhatsApp. Cash on delivery — inspect before you pay. No advance payment, ever.</p><br>
+  <div class="card" style="max-width:640px">
+    <label>Your name *<br><input id="f-name" style="width:100%;padding:12px;margin:8px 0 16px;border:1px solid #d8c9ae;border-radius:10px"></label>
+    <label>Phone / WhatsApp *<br><input id="f-phone" style="width:100%;padding:12px;margin:8px 0 16px;border:1px solid #d8c9ae;border-radius:10px"></label>
+    <label>Town &amp; postcode *<br><input id="f-town" style="width:100%;padding:12px;margin:8px 0 16px;border:1px solid #d8c9ae;border-radius:10px"></label>
+    <label>Design number you are interested in *<br><input id="f-item" placeholder="e.g. Design 12" style="width:100%;padding:12px;margin:8px 0 16px;border:1px solid #d8c9ae;border-radius:10px"></label>
+    <label>Anything else?<br><textarea id="f-note" rows="3" style="width:100%;padding:12px;margin:8px 0 16px;border:1px solid #d8c9ae;border-radius:10px"></textarea></label>
+    <button class="btn" id="f-send">Prepare my enquiry</button>
+  </div>
+</section>
 <section class="wrap faq" id="questions">
   <div class="eyebrow">Good to know</div><h2>Questions, answered</h2>
   <details><summary>Are your sofas new or second-hand?</summary><p>Our sofas, corner sofas and armchairs are second-hand — bought from people and resold by Urbano. They are never sold as new.</p></details>
@@ -187,6 +199,10 @@ document.getElementById('search').oninput = render;
 document.getElementById('close').onclick = () => lightbox.classList.remove('open');
 lightbox.onclick = e => { if(e.target===lightbox) lightbox.classList.remove('open'); };
 render();
+document.getElementById('f-send').onclick = () => {
+  const msg = 'Hello Urbano, my name is ' + document.getElementById('f-name').value + '. I am interested in ' + document.getElementById('f-item').value + '. My town/postcode is ' + document.getElementById('f-town').value + '. My phone is ' + document.getElementById('f-phone').value + '. ' + document.getElementById('f-note').value;
+  window.open('https://wa.me/447506878631?text=' + encodeURIComponent(msg), '_blank');
+};
 </script>
 </body>
 </html>
