@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://sk8782374-creator.github.io/Urbano/sitemap.xml
+Sitemap: https://urbano-creator.github.io/Urbano/sitemap.xml
